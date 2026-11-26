@@ -1,0 +1,108 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f6f3ff;
+  background: #111020;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --purple: #a78bfa;
+  --pink: #f0a6d8;
+  --muted: #9691ad;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
+.app-shell {
+  min-height: 100vh; position: relative; overflow: hidden;
+  padding: 24px 22px 28px;
+  background: radial-gradient(ellipse at 50% 30%, #24203d 0%, #151326 44%, #10101d 100%);
+}
+.ambient { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .19; pointer-events: none; }
+.ambient-one { width: 300px; height: 300px; background: #8b5cf6; top: 170px; left: -170px; }
+.ambient-two { width: 280px; height: 280px; background: #d946a6; right: -170px; top: 420px; }
+.topbar, .intro, .game-panel, .how-to, .footer { position: relative; z-index: 1; }
+.topbar { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 700 13px "Space Grotesk", sans-serif; letter-spacing: 1.6px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(135deg,#a78bfa,#e879c4); color: #171326; font-size: 18px; }
+.brand-light { color: #b9addc; font-weight: 500; }
+.top-tag { color: #b8b0d2; font-size: 9px; letter-spacing: 1.6px; display: flex; align-items: center; gap: 8px; }
+.live-dot { width: 6px; height: 6px; background: #80e0b0; border-radius: 50%; box-shadow: 0 0 10px #80e0b0; }
+.intro { text-align: center; margin: 39px auto 23px; }
+.eyebrow { color: #c09cf7; letter-spacing: 3px; font-size: 9px; font-weight: 800; margin: 0 0 10px; }
+.intro h1 { font: 700 clamp(34px,5vw,48px)/1.05 "Space Grotesk",sans-serif; letter-spacing: -2px; margin: 0; }
+.intro h1 span { background: linear-gradient(90deg,#b8a1ff,#f0a6d8); color: transparent; background-clip: text; }
+.subtitle { color: #aaa4c0; font-size: 12px; margin: 12px 0 0; }
+.game-panel {
+  width: min(100%, 440px); margin: 0 auto; padding: 19px 22px 21px;
+  border: 1px solid rgba(190,174,255,.16); border-radius: 21px;
+  background: linear-gradient(145deg,rgba(42,37,68,.86),rgba(25,24,43,.94));
+  box-shadow: 0 22px 70px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.045);
+  backdrop-filter: blur(14px);
+}
+.game-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.meta-label { display: block; color: #918aa9; font-size: 8px; letter-spacing: 1.5px; font-weight: 800; margin-bottom: 3px; }
+.game-meta strong { font: 700 17px "Space Grotesk",sans-serif; }
+.meta-muted { color: #827c98; font-size: 12px; }
+.attempt-dots { display: flex; gap: 5px; }
+.attempt-dots span { width: 6px; height: 6px; border-radius: 50%; background: #49445f; }
+.attempt-dots .dot-used { background: #c3a5ff; box-shadow: 0 0 8px #a78bfa; }
+.reset-button { background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.23); color: #d8caff; border-radius: 9px; padding: 7px 9px; cursor: pointer; font-size: 13px; }
+.reset-button span { font-size: 8px; font-weight: 800; letter-spacing: 1px; margin-left: 3px; }
+.game-board { display: grid; gap: 7px; justify-content: center; }
+.game-row { display: grid; grid-template-columns: repeat(5, 48px); gap: 7px; }
+.tile {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: 1px solid rgba(189,179,221,.22); border-radius: 9px;
+  background: rgba(13,13,28,.35); color: #fff;
+  font: 700 21px "Space Grotesk",sans-serif; text-transform: uppercase;
+  transition: background .22s, border .22s, transform .22s, box-shadow .22s;
+}
+.tile-filled { border-color: rgba(203,184,255,.75); background: rgba(167,139,250,.12); }
+.tile-pop { animation: pop .14s ease-out; }
+@keyframes pop { 0% { transform: scale(.88); } 100% { transform: scale(1); } }
+.tile-correct, .legend-tile.correct, .key-correct { background: #31866d !important; border-color: #45b995 !important; color: white; }
+.tile-present, .legend-tile.present, .key-present { background: #b58a3e !important; border-color: #d6aa5b !important; color: white; }
+.tile-absent, .legend-tile.absent, .key-absent { background: #55546a !important; border-color: #66647b !important; color: #eee; }
+.message-area { min-height: 25px; display: grid; place-items: center; color: #a69bbf; font-size: 8px; font-weight: 800; letter-spacing: 1.8px; padding-top: 7px; }
+.keyboard { display: grid; gap: 7px; margin-top: 7px; }
+.key-row { display: flex; justify-content: center; gap: 5px; }
+.key { height: 39px; min-width: 29px; flex: 1; max-width: 35px; border: 1px solid rgba(255,255,255,.07); border-radius: 7px; background: #514b68; color: #f7f4ff; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .12s, filter .12s; }
+.key:hover { filter: brightness(1.2); transform: translateY(-2px); }
+.key:active { transform: scale(.94); }
+.key-wide { max-width: 57px; min-width: 48px; background: #71668d; font-size: 8px; }
+.how-to { max-width: 440px; margin: 19px auto 0; padding: 0 5px; }
+.how-title { color: #a59bbf; font-size: 9px; letter-spacing: 1.8px; font-weight: 800; margin-bottom: 11px; }
+.sparkle { color: #d2b8ff; margin-right: 5px; font-size: 13px; }
+.legend { display: flex; justify-content: space-between; gap: 10px; }
+.legend-item { display: flex; align-items: center; gap: 7px; }
+.legend-tile { width: 25px; height: 25px; border: 1px solid transparent; border-radius: 6px; display: grid; place-items: center; font: 700 12px "Space Grotesk",sans-serif; }
+.legend-item b, .legend-item small { display: block; }
+.legend-item b { font-size: 9px; font-weight: 700; color: #e9e4f5; }
+.legend-item small { color: #8e88a5; font-size: 8px; margin-top: 2px; }
+.footer { max-width: 960px; margin: 25px auto 0; display: flex; justify-content: space-between; color: #69647f; font-size: 8px; font-weight: 700; letter-spacing: 1.5px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: rgba(8,7,18,.76); backdrop-filter: blur(8px); }
+.result-modal { width: min(100%,340px); text-align: center; padding: 31px 27px 27px; border: 1px solid rgba(196,174,255,.24); border-radius: 22px; background: linear-gradient(145deg,#302949,#1b1a2d); box-shadow: 0 25px 90px rgba(0,0,0,.45); animation: modal-in .25s ease-out; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.result-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; margin: 0 auto 17px; font-size: 25px; }
+.result-win { background: rgba(69,185,149,.18); color: #73e0bb; }
+.result-lose { background: rgba(240,166,216,.15); color: #f0a6d8; }
+.result-modal h2 { font: 700 27px "Space Grotesk",sans-serif; margin: 0 0 8px; }
+.result-word { display: inline-block; margin: 3px 0 10px; padding: 7px 16px; border-radius: 8px; background: rgba(167,139,250,.15); color: #d7c5ff; font: 700 18px "Space Grotesk",sans-serif; letter-spacing: 4px; }
+.result-copy { color: #aaa3bf; font-size: 12px; line-height: 1.6; margin: 8px 0 21px; }
+.primary-button { width: 100%; border: 0; border-radius: 10px; padding: 12px 16px; background: linear-gradient(90deg,#a78bfa,#e78bc8); color: #1a1428; font-weight: 800; cursor: pointer; }
+.primary-button span { margin-left: 6px; }
+@media (max-width: 480px) {
+  .app-shell { padding: 18px 12px 22px; }
+  .intro { margin-top: 34px; }
+  .game-panel { padding: 16px 10px 17px; }
+  .game-row { grid-template-columns: repeat(5, min(15vw, 48px)); gap: 6px; }
+  .tile { width: min(15vw,48px); height: min(15vw,48px); font-size: 19px; }
+  .key-row { gap: 3px; }
+  .key { min-width: 0; height: 37px; font-size: 10px; }
+  .key-wide { min-width: 43px; font-size: 7px; }
+  .legend { gap: 5px; }
+  .legend-item { gap: 4px; }
+  .legend-item b { font-size: 8px; }
+  .legend-item small { font-size: 7px; }
+  .footer { font-size: 7px; letter-spacing: 1px; }
+}
